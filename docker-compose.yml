@@ -1,0 +1,25 @@
+services:
+  fuseki:
+    build:
+      context: .
+      dockerfile: Dockerfile.fuseki
+    image: petroonto-fuseki-official:6.4.0
+    container_name: petroonto-valhall-fuseki
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3030:3030"
+    environment:
+      - JAVA_OPTIONS=-Xmx1536m
+      - FUSEKI_ADMIN_PASSWORD=${FUSEKI_ADMIN_PASSWORD:-admin}
+    volumes:
+      - ./infra_data/fuseki-base:/fuseki-base
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: petroonto-valhall-qdrant
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+      - "127.0.0.1:6334:6334"
+    volumes:
+      - ./infra_data/qdrant:/qdrant/storage

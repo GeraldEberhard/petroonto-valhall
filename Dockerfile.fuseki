@@ -1,0 +1,48 @@
+FROM eclipse-temurin:21-jre
+
+ARG FUSEKI_VERSION=6.4.0
+ARG FUSEKI_SHA512=ffa1b2253e956f31f08af0dbd5f1f714b50dd4d1a44a2c8a15f559af74e6eefa76c2a338e95d9ca6f4e915db34838eea6ac6d586ddf5f4ee45b6eb5ade38d2ea
+
+ENV FUSEKI_HOME=/opt/fuseki \
+    FUSEKI_BASE=/fuseki-base \
+    JAVA_OPTIONS="-Xmx1536m"
+
+COPY infra_data/apache-jena-fuseki-${FUSEKI_VERSION}.tar.gz /tmp/fuseki.tar.gz
+
+RUN echo "${FUSEKI_SHA512}  /tmp/fuseki.tar.gz" | sha512sum -c - \
+    && mkdir -p /opt/fuseki /fuseki-base \
+    && tar -xzf /tmp/fuseki.tar.gz -C /opt/fuseki --strip-components=1 \
+    && rm -f /tmp/fuseki.tar.gz
+
+COPY <<'EOF' /usr/local/bin/start-fuseki.sh
+#!/usr/bin/env bash
+set -euo pipefail
+mkdir -p "${FUSEKI_BASE}/configuration" "${FUSEKI_BASE}/databases"
+ADMIN_PASS="${FUSEKI_ADMIN_PASSWORD:-admin}"
+if [ ! -f "${FUSEKI_BASE}/shiro.ini" ]; then
+  cat > "${FUSEKI_BASE}/shiro.ini" <<SHIRO
+[main]
+ssl.enabled = false
+plainMatcher = org.apache.shiro.authc.credential.SimpleCredentialsMatcher
+iniRealm.credentialsMatcher = \$plainMatcher
+
+[users]
+admin=${ADMIN_PASS}
+
+[roles]
+
+[urls]
+/$/status  = anon
+/$/ping    = anon
+/$/metrics = anon
+/$/** = authcBasic,user[admin]
+/** = anon
+SHIRO
+fi
+exec "${FUSEKI_HOME}/fuseki-server"
+EOF
+RUN chmod +x /usr/local/bin/start-fuseki.sh
+
+EXPOSE 3030
+WORKDIR /fuseki-base
+ENTRYPOINT ["/usr/local/bin/start-fuseki.sh"]

@@ -1,0 +1,36 @@
+site:
+  id: valhall
+  label: "PetroOnto — Valhall"
+  data_badge: "Open Data Aker BP (Valhall)"
+
+paths:
+  raw_tabular_dir: "data/raw/tabular"
+  raw_pdf_text_dir: "data/raw/pdf_text"
+  raw_pid_later_dir: "data/raw/pid_later"
+  processed_dir: "data/processed"
+  merged_ttl: "data/processed/valhall_merged.ttl"
+  unresolved_aliases_csv: "data/processed/unresolved_aliases.csv"
+  schema_ttl: "ontology/petroonto_schema.ttl"
+  shacl_ttl: "ontology/shapes_shacl.ttl"
+  aliases_csv: "configs/aliases.csv"
+
+services:
+  fuseki_url: "http://127.0.0.1:3030"
+  fuseki_dataset: "valhall"
+  qdrant_url: "http://127.0.0.1:6333"
+  qdrant_collection: "petroonto_valhall"
+  ollama_url: "http://127.0.0.1:11434"
+  llm_model: "qwen2.5:3b"
+  embed_model: "nomic-embed-text"
+
+runtime:
+  backend_port: 8001
+  frontend_port: 5173
+
+domain:
+  # Diperbarui dari hasil EDA Valhall (Hari 5)
+  valid_areas:
+    - "VAL"
+    - "23 - GAS COMPRESSION AND RE-INJECTION (PH)"
+    - "Vulkan Control Room"
+    - "Reverse osmosis"

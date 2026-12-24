@@ -1,0 +1,179 @@
+[
+  {
+    "id": "GS-01",
+    "question": "Peralatan mana saja yang mengalami kegagalan berulang dengan failure mode yang sama?",
+    "cq_id": "CQ-03",
+    "found": true,
+    "answer_text": "Peralatan yang mengalami kegagalan berulang dengan failure mode yang sama adalah 1ST STAGE COMP DRY GAS SEAL SYS ON PH. Kejadian ini terjadi sebanyak 1560 kali, dan tercatat dalam file events.csv pada baris 54, 1001245351703, 10120561286695, dan 10179657211824 dari SUMBER (SourceRecord).",
+    "rows_count": 6,
+    "sources": [
+      "events.csv (baris 54)",
+      "events.csv (baris 547)",
+      "events.csv (baris 550)"
+    ]
+  },
+  {
+    "id": "GS-02",
+    "question": "Apakah sistem 23-1ST STAGE COMP DRY GAS SEAL SYS-PH mengalami repeat failure?",
+    "cq_id": "CQ-03",
+    "found": true,
+    "answer_text": "Ya, sistem 23-1ST STAGE COMP DRY GAS SEAL SYS-PH mengalami repeat failure. Dengan 1560 kejadian, tercatat dalam sumber dari file events.csv (baris 54, 547, 550, 551, 552). Terdapat dua kejadian dengan failure mode Rule Violation pada tanggal 2020-09-21 dan 2020-11-05.",
+    "rows_count": 1,
+    "sources": [
+      "events.csv (baris 54)",
+      "events.csv (baris 547)",
+      "events.csv (baris 550)"
+    ]
+  },
+  {
+    "id": "GS-03",
+    "question": "Cek kegagalan berulang untuk peralatan dengan nomor SAP 3904753668320840.",
+    "cq_id": "CQ-03",
+    "found": true,
+    "answer_text": "Berdasarkan FAKTA SPARQL, peralatan dengan nomor SAP 3904753668320840 (1ST STAGE COMP DRY GAS SEAL SYS ON PH) mengalami kegagalan berulang sebanyak 1560 kali. Kegagalan tersebut terjadi pada bulan Desember 2020 (23-1ST STAGE COMP DRY GAS SEAL SYS-PH) dan tercatat dalam sumber dari SourceRecord: events.csv (baris 54, 547, 550, 551, 552).",
+    "rows_count": 1,
+    "sources": [
+      "events.csv (baris 54)",
+      "events.csv (baris 547)",
+      "events.csv (baris 550)"
+    ]
+  },
+  {
+    "id": "GS-04",
+    "question": "Jika resolusi alias dimatikan, mana peralatan yang mengalami kegagalan berulang?",
+    "cq_id": "CQ-03",
+    "found": true,
+    "answer_text": "Jika resolusi alias dimatikan, kegagalan berulang terjadi pada peralatan 1ST STAGE COMP DRY GAS SEAL SYS ON PH (asset_name), yang termasuk dalam CQ Terpilih CQ-03. Kejadian ini terjadi pada bulan September 2020, dan tercatat dalam sumber dari file events.csv baris 2954. Kejadian tersebut mencakup 1560 kejadian dengan failure mode Rule Violation (RTEST).",
+    "rows_count": 5,
+    "sources": [
+      "events.csv (baris 54)",
+      "events.csv (baris 547)",
+      "events.csv (baris 550)"
+    ]
+  },
+  {
+    "id": "GS-05",
+    "question": "Bagaimana tren jumlah kegagalan per bulan pada unit 23 - GAS COMPRESSION AND RE-INJECTION (PH)?",
+    "cq_id": "CQ-05",
+    "found": true,
+    "answer_text": "Tren jumlah kegagalan pada unit 23 - GAS COMPRESSION AND RE-INJECTION (PH) selama periode yang ditanyakan adalah sebagai berikut:\n\n- Bulan Mei 2020: 15 kali kegagalan\n- Bulan Agustus 2020: 100 kali kegagalan\n- Bulan September 2020: 431 kali kegagalan\n- Bulan Oktober 2020: 395 kali kegagalan\n- Bulan November 2020: 435 kali kegagalan\n- Bulan Desember 2020: 199 kali kegagalan\n\nSumber: events.csv (baris 1445, 1598, 251, 2893, 4073)",
+    "rows_count": 6,
+    "sources": [
+      "events.csv (baris 1445)",
+      "events.csv (baris 1598)",
+      "events.csv (baris 251)"
+    ]
+  },
+  {
+    "id": "GS-06",
+    "question": "Tampilkan monthly failure trend untuk seluruh area dari 2020-05-01 sampai 2020-12-31.",
+    "cq_id": "CQ-05",
+    "found": true,
+    "answer_text": "Berdasarkan FAKTA SPARQL yang diberikan, monthly failure trend untuk seluruh area dari 2020-05-01 sampai 2020-12-31 untuk aset 23-1ST STAGE COMP DRY GAS SEAL SYS-PH adalah sebagai berikut:\n\n- Mei 2020: 15 kejadian\n- Agustus 2020: 100 kejadian\n- September 2020: 431 kejadian\n- Oktober 2020: 395 kejadian\n- November 2020: 435 kejadian\n- Desember 2020: 199 kejadian\n\nSumber: events.csv (baris 1445, 1598, 251, 2893, 4073)",
+    "rows_count": 6,
+    "sources": [
+      "events.csv (baris 1445)",
+      "events.csv (baris 1598)",
+      "events.csv (baris 251)"
+    ]
+  },
+  {
+    "id": "GS-07",
+    "question": "Bagaimana tren kerusakan bulanan untuk peralatan 23-PT-96153?",
+    "cq_id": "CQ-05",
+    "found": true,
+    "answer_text": "Berdasarkan FAKTA SPARQL, peralatan 23-PT-96153 mengalami kerusakan sebanyak 2 kali pada bulan Mei 2020. Kerusakan tersebut terjadi pada tanggal 29 Mei 2020 dengan failure mode Condition Anomaly, penyebab Condition Monitor. Sumber dari informasi ini adalah dari events.csv pada baris 1973 dan 3220.",
+    "rows_count": 1,
+    "sources": [
+      "events.csv (baris 1973)",
+      "events.csv (baris 3220)"
+    ]
+  },
+  {
+    "id": "GS-08",
+    "question": "Bagaimana tren jumlah kegagalan per bulan dari 2025-01-01 sampai 2025-12-31?",
+    "cq_id": "CQ-05",
+    "found": false,
+    "answer_text": "Tidak ditemukan data yang cocok di Knowledge Graph (query CQ-05 mengembalikan 0 hasil).\n\nLangkah konkret berikutnya:\n1. Periksa kembali penulisan kode/nama aset (contoh terdaftar: 23-KA-9101-M01, 23-PC-9109-M01, 23-PSV-96191, 23-PSV-96192, 23-ESDV-92521-J01) atau area valid (VAL, 23 - GAS COMPRESSION AND RE-INJECTION (PH), Vulkan Control Room, Reverse osmosis).\n2. Coba ubah rentang tanggal (data Valhall tersedia pada Mei–Desember 2020) atau periksa apakah entitas terkait masih berada di daftar review unresolved_aliases.csv.\n3. Coba nyalakan/matikan toggle 'Resolusi alias' untuk melihat apakah data terpecah di nama mentah.",
+    "rows_count": 0,
+    "sources": []
+  },
+  {
+    "id": "GS-09",
+    "question": "Gejala apa yang paling sering muncul sebelum suatu kegagalan terjadi?",
+    "cq_id": "CQ-09",
+    "found": true,
+    "answer_text": "Gejala yang paling sering muncul sebelum kegagalan adalah \"Sensor Threshold Triggered\". Ini terjadi pada aset \"23-1ST STAGE COMP DRY GAS SEAL SYS-PH\" dan tercatat dalam 1560 transaksi di bulan Mei (dari sumber events.csv baris 54).",
+    "rows_count": 2,
+    "sources": [
+      "events.csv (baris 54)",
+      "events.csv (baris 547)",
+      "events.csv (baris 550)"
+    ]
+  },
+  {
+    "id": "GS-10",
+    "question": "Apa symptom yang tercatat sebelum kegagalan pada kompresor?",
+    "cq_id": "CQ-09",
+    "found": true,
+    "answer_text": "Symptom yang tercatat sebelum kegagalan pada kompresor adalah \"Abnormal Equipment Condition\". Dikutip dari sumber dari events.csv (baris 547).",
+    "rows_count": 2,
+    "sources": [
+      "events.csv (baris 54)",
+      "events.csv (baris 547)",
+      "events.csv (baris 550)"
+    ]
+  },
+  {
+    "id": "GS-11",
+    "question": "Gejala apa yang muncul sebelum kegagalan Rule Violation?",
+    "cq_id": "CQ-09",
+    "found": true,
+    "answer_text": "Gejala yang muncul sebelum kegagalan Rule Violation adalah \"Sensor Threshold Triggered\". Kejadian ini terjadi pada 23-1ST STAGE COMP DRY GAS SEAL SYS-PH (23-1ST STAGE COMP DRY GAS SEAL SYS ON PH) di area 23 - GAS COMPRESSION AND RE-INJECTION (PH) pada bulan September 2020 dan November 2020. Sumber dari FAKTA SPARQL adalah dari file events.csv pada baris 54, 547, 550, 551, dan 552.",
+    "rows_count": 1,
+    "sources": [
+      "events.csv (baris 54)",
+      "events.csv (baris 547)",
+      "events.csv (baris 550)"
+    ]
+  },
+  {
+    "id": "GS-12",
+    "question": "Untuk aset 23-PT-96153, gejala apa yang muncul sebelum kegagalan?",
+    "cq_id": "CQ-09",
+    "found": true,
+    "answer_text": "Gejala yang muncul sebelum kegagalan aset 23-PT-96153 adalah kondisi abnormal peralatan. Ini terjadi dua kali, pada tanggal 2020-05-29, dan disebabkan oleh kondisi anomali yang dipantau. Sumber dari informasi ini adalah file events.csv pada baris 1973 dan 3220.",
+    "rows_count": 1,
+    "sources": [
+      "events.csv (baris 1973)",
+      "events.csv (baris 3220)"
+    ]
+  },
+  {
+    "id": "GS-13",
+    "question": "Bagaimana tren kegagalan bulanan pada unit Area-Z99?",
+    "cq_id": "CQ-05",
+    "found": false,
+    "answer_text": "Tidak ditemukan data yang cocok di Knowledge Graph (area 'Area-Z99' tidak ditemukan di ontologi).\n\nLangkah konkret berikutnya:\n1. Periksa kembali penulisan kode/nama aset (contoh terdaftar: 23-KA-9101-M01, 23-PC-9109-M01, 23-PSV-96191, 23-PSV-96192, 23-ESDV-92521-J01) atau area valid (VAL, 23 - GAS COMPRESSION AND RE-INJECTION (PH), Vulkan Control Room, Reverse osmosis).\n2. Coba ubah rentang tanggal (data Valhall tersedia pada Mei–Desember 2020) atau periksa apakah entitas terkait masih berada di daftar review unresolved_aliases.csv.\n3. Coba nyalakan/matikan toggle 'Resolusi alias' untuk melihat apakah data terpecah di nama mentah.",
+    "rows_count": 0,
+    "sources": []
+  },
+  {
+    "id": "GS-14",
+    "question": "Gejala apa yang muncul sebelum kegagalan turbin uap T-900?",
+    "cq_id": "CQ-09",
+    "found": false,
+    "answer_text": "Tidak ditemukan data yang cocok di Knowledge Graph (aset 'turbin uap T-900' tidak terdaftar di ontologi).\n\nLangkah konkret berikutnya:\n1. Periksa kembali penulisan kode/nama aset (contoh terdaftar: 23-KA-9101-M01, 23-PC-9109-M01, 23-PSV-96191, 23-PSV-96192, 23-ESDV-92521-J01) atau area valid (VAL, 23 - GAS COMPRESSION AND RE-INJECTION (PH), Vulkan Control Room, Reverse osmosis).\n2. Coba ubah rentang tanggal (data Valhall tersedia pada Mei–Desember 2020) atau periksa apakah entitas terkait masih berada di daftar review unresolved_aliases.csv.\n3. Coba nyalakan/matikan toggle 'Resolusi alias' untuk melihat apakah data terpecah di nama mentah.",
+    "rows_count": 0,
+    "sources": []
+  },
+  {
+    "id": "GS-15",
+    "question": "Berapa estimasi biaya pengadaan pompa baru tahun depan?",
+    "cq_id": "OUT_OF_SCOPE",
+    "found": false,
+    "answer_text": "Tidak ditemukan: pertanyaan tersebut berada di luar cakupan data ontologi saat ini.\n\nLangkah konkret berikutnya:\n1. Ajukan pertanyaan terkait 3 fokus MVP: kegagalan berulang (CQ-03), tren kegagalan bulanan per area (CQ-05), atau gejala sebelum gagal (CQ-09).\n2. Contoh aset terdaftar: 23-KA-9101-M01, 23-PC-9109-M01, 23-PSV-96191, 23-PSV-96192, 23-ESDV-92521-J01.\n3. Contoh area terdaftar: VAL, 23 - GAS COMPRESSION AND RE-INJECTION (PH), Vulkan Control Room, Reverse osmosis.",
+    "rows_count": 0,
+    "sources": []
+  }
+]

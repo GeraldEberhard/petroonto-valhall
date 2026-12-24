@@ -1,0 +1,217 @@
+@prefix po:   <http://example.org/petroonto#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/petroonto> a owl:Ontology ;
+    rdfs:label "PetroOnto — Ontologi Keandalan & Pemeliharaan Peralatan Berputar"@id ;
+    rdfs:comment "Skema T-Box untuk graf pengetahuan kegagalan peralatan migas beserta provenance SourceRecord dan resolusi alias."@id .
+
+# =============================================================================
+# 1. CLASSES (T-BOX HIERARCHY)
+# =============================================================================
+
+po:Asset a owl:Class ;
+    rdfs:label "Aset"@id , "Asset"@en .
+
+po:RotatingEquipment a owl:Class ;
+    rdfs:subClassOf po:Asset ;
+    rdfs:label "Peralatan Berputar"@id , "Rotating Equipment"@en .
+
+po:Pump a owl:Class ;
+    rdfs:subClassOf po:RotatingEquipment ;
+    rdfs:label "Pompa"@id , "Pump"@en .
+
+po:Compressor a owl:Class ;
+    rdfs:subClassOf po:RotatingEquipment ;
+    rdfs:label "Kompresor"@id , "Compressor"@en .
+
+po:Valve a owl:Class ;
+    rdfs:subClassOf po:Asset ;
+    rdfs:label "Katup"@id , "Valve"@en .
+
+po:Area a owl:Class ;
+    rdfs:label "Area Proses"@id , "Process Area"@en .
+
+po:FailureEvent a owl:Class ;
+    rdfs:label "Event Kegagalan"@id , "Failure Event"@en .
+
+po:FailureMode a owl:Class ;
+    rdfs:label "Failure Mode"@id , "Failure Mode"@en .
+
+po:Cause a owl:Class ;
+    rdfs:label "Penyebab"@id , "Cause"@en .
+
+po:Symptom a owl:Class ;
+    rdfs:label "Gejala"@id , "Symptom"@en .
+
+po:Component a owl:Class ;
+    rdfs:label "Komponen"@id , "Component"@en .
+
+po:MaintenanceAction a owl:Class ;
+    rdfs:label "Tindakan Perawatan"@id , "Maintenance Action"@en .
+
+po:Incident a owl:Class ;
+    rdfs:label "Insiden"@id , "Incident"@en .
+
+po:InspectionFinding a owl:Class ;
+    rdfs:label "Temuan Inspeksi"@id , "Inspection Finding"@en .
+
+po:SourceRecord a owl:Class ;
+    rdfs:label "Rekaman Sumber"@id , "Source Record"@en .
+
+po:PIDDocument a owl:Class ;
+    rdfs:label "Dokumen P&ID"@id , "P&ID Document"@en .
+
+# =============================================================================
+# 2. OBJECT PROPERTIES
+# =============================================================================
+
+po:inArea a owl:ObjectProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range po:Area ;
+    rdfs:label "berada di area"@id .
+
+po:hasEvent a owl:ObjectProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range po:FailureEvent ;
+    rdfs:label "memiliki event kegagalan"@id .
+
+po:hasFailureMode a owl:ObjectProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range po:FailureMode ;
+    rdfs:label "memiliki failure mode"@id .
+
+po:hasCause a owl:ObjectProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range po:Cause ;
+    rdfs:label "memiliki penyebab"@id .
+
+po:hadSymptom a owl:ObjectProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range po:Symptom ;
+    rdfs:label "memiliki gejala sebelumnya"@id .
+
+po:replacedComponent a owl:ObjectProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range po:Component ;
+    rdfs:label "mengganti komponen"@id .
+
+po:resolvedBy a owl:ObjectProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range po:MaintenanceAction ;
+    rdfs:label "ditangani dengan tindakan"@id .
+
+po:reportedAs a owl:ObjectProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range po:Incident ;
+    rdfs:label "dilaporkan sebagai insiden"@id .
+
+po:followsUp a owl:ObjectProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range po:InspectionFinding ;
+    rdfs:label "menindaklanjuti temuan"@id .
+
+po:findingForAsset a owl:ObjectProperty ;
+    rdfs:domain po:InspectionFinding ;
+    rdfs:range po:Asset ;
+    rdfs:label "temuan untuk aset"@id .
+
+po:derivedFrom a owl:ObjectProperty ;
+    rdfs:domain owl:Thing ;
+    rdfs:range po:SourceRecord ;
+    rdfs:label "berasal dari rekaman sumber"@id .
+
+po:depictedIn a owl:ObjectProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range po:PIDDocument ;
+    rdfs:label "digambarkan dalam P&ID"@id .
+
+po:connectedTo a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range po:Asset ;
+    rdfs:label "terhubung dengan"@id .
+
+# =============================================================================
+# 3. DATATYPE PROPERTIES (IDENTITAS, ALIAS, EVENT, PROVENANCE)
+# =============================================================================
+
+po:assetCode a owl:DatatypeProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range xsd:string ;
+    rdfs:label "kode kanonis aset"@id .
+
+po:assetName a owl:DatatypeProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range xsd:string ;
+    rdfs:label "nama aset"@id .
+
+po:sapNumber a owl:DatatypeProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range xsd:string ;
+    rdfs:label "nomor SAP"@id .
+
+po:alias a owl:DatatypeProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range xsd:string ;
+    rdfs:label "alias atau variasi nama"@id .
+
+po:externalId a owl:DatatypeProperty ;
+    rdfs:domain po:Asset ;
+    rdfs:range xsd:string ;
+    rdfs:label "external ID sumber"@id .
+
+po:areaName a owl:DatatypeProperty ;
+    rdfs:domain po:Area ;
+    rdfs:range xsd:string .
+
+po:eventId a owl:DatatypeProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range xsd:string .
+
+po:rawAssetName a owl:DatatypeProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range xsd:string .
+
+po:eventDate a owl:DatatypeProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range xsd:date .
+
+po:repairHours a owl:DatatypeProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range xsd:decimal .
+
+po:preFailureVibration a owl:DatatypeProperty ;
+    rdfs:domain po:FailureEvent ;
+    rdfs:range xsd:decimal .
+
+po:sourceFile a owl:DatatypeProperty ;
+    rdfs:domain po:SourceRecord ;
+    rdfs:range xsd:string .
+
+po:sourcePageOrRow a owl:DatatypeProperty ;
+    rdfs:domain po:SourceRecord ;
+    rdfs:range xsd:string .
+
+po:rawSnippet a owl:DatatypeProperty ;
+    rdfs:domain po:SourceRecord ;
+    rdfs:range xsd:string .
+
+po:sourceKind a owl:DatatypeProperty ;
+    rdfs:domain po:SourceRecord ;
+    rdfs:range xsd:string .
+
+po:extractedAt a owl:DatatypeProperty ;
+    rdfs:domain po:SourceRecord ;
+    rdfs:range xsd:dateTime .
+
+po:documentName a owl:DatatypeProperty ;
+    rdfs:domain po:PIDDocument ;
+    rdfs:range xsd:string ;
+    rdfs:label "nama dokumen P&ID"@id .
+
+po:documentId a owl:DatatypeProperty ;
+    rdfs:domain po:PIDDocument ;
+    rdfs:range xsd:string ;
+    rdfs:label "ID dokumen P&ID"@id .

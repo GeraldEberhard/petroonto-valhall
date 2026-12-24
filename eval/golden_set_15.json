@@ -1,0 +1,107 @@
+[
+  {
+    "id": "GS-01",
+    "expected_cq": "CQ-03",
+    "question": "Peralatan mana saja yang mengalami kegagalan berulang dengan failure mode yang sama?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-02",
+    "expected_cq": "CQ-03",
+    "question": "Apakah sistem 23-1ST STAGE COMP DRY GAS SEAL SYS-PH mengalami repeat failure?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-03",
+    "expected_cq": "CQ-03",
+    "question": "Cek kegagalan berulang untuk peralatan dengan nomor SAP 3904753668320840.",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-04",
+    "expected_cq": "CQ-03",
+    "question": "Jika resolusi alias dimatikan, mana peralatan yang mengalami kegagalan berulang?",
+    "resolve_alias": false,
+    "expect_found": true
+  },
+  {
+    "id": "GS-05",
+    "expected_cq": "CQ-05",
+    "question": "Bagaimana tren jumlah kegagalan per bulan pada unit 23 - GAS COMPRESSION AND RE-INJECTION (PH)?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-06",
+    "expected_cq": "CQ-05",
+    "question": "Tampilkan monthly failure trend untuk seluruh area dari 2020-05-01 sampai 2020-12-31.",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-07",
+    "expected_cq": "CQ-05",
+    "question": "Bagaimana tren kerusakan bulanan untuk peralatan 23-PT-96153?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-08",
+    "expected_cq": "CQ-05",
+    "question": "Bagaimana tren jumlah kegagalan per bulan dari 2025-01-01 sampai 2025-12-31?",
+    "resolve_alias": true,
+    "expect_found": false
+  },
+  {
+    "id": "GS-09",
+    "expected_cq": "CQ-09",
+    "question": "Gejala apa yang paling sering muncul sebelum suatu kegagalan terjadi?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-10",
+    "expected_cq": "CQ-09",
+    "question": "Apa symptom yang tercatat sebelum kegagalan pada kompresor?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-11",
+    "expected_cq": "CQ-09",
+    "question": "Gejala apa yang muncul sebelum kegagalan Rule Violation?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-12",
+    "expected_cq": "CQ-09",
+    "question": "Untuk aset 23-PT-96153, gejala apa yang muncul sebelum kegagalan?",
+    "resolve_alias": true,
+    "expect_found": true
+  },
+  {
+    "id": "GS-13",
+    "expected_cq": "CQ-05",
+    "question": "Bagaimana tren kegagalan bulanan pada unit Area-Z99?",
+    "resolve_alias": true,
+    "expect_found": false
+  },
+  {
+    "id": "GS-14",
+    "expected_cq": "CQ-09",
+    "question": "Gejala apa yang muncul sebelum kegagalan turbin uap T-900?",
+    "resolve_alias": true,
+    "expect_found": false
+  },
+  {
+    "id": "GS-15",
+    "expected_cq": "OUT_OF_SCOPE",
+    "question": "Berapa estimasi biaya pengadaan pompa baru tahun depan?",
+    "resolve_alias": true,
+    "expect_found": false
+  }
+]

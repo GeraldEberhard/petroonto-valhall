@@ -1,0 +1,63 @@
+@prefix po:   <http://example.org/petroonto#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+po:AssetShape a sh:NodeShape ;
+    sh:targetClass po:Asset ;
+    sh:property [
+        sh:path po:assetCode ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Setiap Asset wajib memiliki minimal satu po:assetCode (xsd:string)."@id ;
+    ] ;
+    sh:property [
+        sh:path po:inArea ;
+        sh:minCount 1 ;
+        sh:class po:Area ;
+        sh:message "Setiap Asset wajib terhubung ke minimal satu po:Area melalui po:inArea."@id ;
+    ] .
+
+po:FailureEventShape a sh:NodeShape ;
+    sh:targetClass po:FailureEvent ;
+    sh:property [
+        sh:path [ sh:inversePath po:hasEvent ] ;
+        sh:minCount 1 ;
+        sh:class po:Asset ;
+        sh:message "Setiap FailureEvent wajib terhubung dari minimal satu po:Asset via po:hasEvent."@id ;
+    ] ;
+    sh:property [
+        sh:path po:eventDate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:date ;
+        sh:message "Setiap FailureEvent wajib memiliki tepat satu po:eventDate bertipe xsd:date (YYYY-MM-DD)."@id ;
+    ] ;
+    sh:property [
+        sh:path po:hasFailureMode ;
+        sh:minCount 1 ;
+        sh:class po:FailureMode ;
+        sh:message "Setiap FailureEvent wajib memiliki minimal satu po:FailureMode."@id ;
+    ] ;
+    sh:property [
+        sh:path po:derivedFrom ;
+        sh:minCount 1 ;
+        sh:class po:SourceRecord ;
+        sh:message "Setiap FailureEvent wajib memiliki minimal satu po:derivedFrom ke po:SourceRecord."@id ;
+    ] .
+
+po:SourceRecordShape a sh:NodeShape ;
+    sh:targetClass po:SourceRecord ;
+    sh:property [
+        sh:path po:sourceFile ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Setiap SourceRecord wajib mencatat po:sourceFile (xsd:string)."@id ;
+    ] ;
+    sh:property [
+        sh:path po:sourcePageOrRow ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Setiap SourceRecord wajib mencatat po:sourcePageOrRow (xsd:string)."@id ;
+    ] .

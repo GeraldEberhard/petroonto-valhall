@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Environment & IDE
+.env
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+
+# Docker runtime databases & binary archive (jangan di-push ke Git)
+infra_data/
+
+# Data besar & dokumen standar berhak cipta (tidak di-push ke Git)
+data/raw/tabular/timeseries.csv
+data/raw/pdf_text/*.pdf
+data/raw/pid_later/*.pdf
+data/raw/pid_later/*.svg
+data/processed/valhall_tabular_raw.ttl
+data/processed/unresolved_aliases.csv
+data/processed/*_quarantine.jsonl
+
+# Logs
+logs/
+*.log

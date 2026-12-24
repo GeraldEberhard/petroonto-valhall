@@ -1,0 +1,70 @@
+@prefix po:   <http://example.org/petroonto#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+po:area_CDU1 a po:Area ;
+    po:areaName "CDU-1" ;
+    rdfs:label "CDU-1" .
+
+po:asset_P101A a po:Pump ;
+    po:assetCode "P-101A" ;
+    po:assetName "Crude Charge Pump A" ;
+    po:sapNumber "10004521" ;
+    po:alias "P101A" , "P-101 A" , "10004521" ;
+    po:inArea po:area_CDU1 ;
+    po:hasEvent po:event_E01 , po:event_E02 .
+
+po:mode_KebocoranSeal a po:FailureMode ;
+    rdfs:label "Kebocoran seal" .
+
+po:cause_DryRunning a po:Cause ;
+    rdfs:label "Dry running" .
+
+po:symptom_GetaranTinggi a po:Symptom ;
+    rdfs:label "Getaran tinggi" .
+
+po:comp_MechanicalSeal a po:Component ;
+    rdfs:label "Mechanical seal" .
+
+po:action_GantiSeal a po:MaintenanceAction ;
+    rdfs:label "Ganti seal" .
+
+po:src_RecE01 a po:SourceRecord ;
+    po:sourceFile "WO-2601-014.csv" ;
+    po:sourcePageOrRow "baris 14" ;
+    po:sourceKind "Laporan WO" ;
+    po:rawSnippet "[P101A] Kebocoran seal akibat dry running, gejala getaran tinggi." ;
+    po:extractedAt "2026-12-21T16:00:00Z"^^xsd:dateTime .
+
+po:src_RecE02 a po:SourceRecord ;
+    po:sourceFile "SAP_PM_Export.csv" ;
+    po:sourcePageOrRow "baris 41" ;
+    po:sourceKind "SAP PM" ;
+    po:rawSnippet "[10004521] Kebocoran seal berulang pada pompa charge A." ;
+    po:extractedAt "2026-12-21T16:00:00Z"^^xsd:dateTime .
+
+po:event_E01 a po:FailureEvent ;
+    po:eventId "E01" ;
+    po:rawAssetName "P101A" ;
+    po:eventDate "2026-01-14"^^xsd:date ;
+    po:repairHours "24.0"^^xsd:decimal ;
+    po:preFailureVibration "6.9"^^xsd:decimal ;
+    po:hasFailureMode po:mode_KebocoranSeal ;
+    po:hasCause po:cause_DryRunning ;
+    po:hadSymptom po:symptom_GetaranTinggi ;
+    po:replacedComponent po:comp_MechanicalSeal ;
+    po:resolvedBy po:action_GantiSeal ;
+    po:derivedFrom po:src_RecE01 .
+
+po:event_E02 a po:FailureEvent ;
+    po:eventId "E02" ;
+    po:rawAssetName "10004521" ;
+    po:eventDate "2026-03-18"^^xsd:date ;
+    po:repairHours "20.0"^^xsd:decimal ;
+    po:preFailureVibration "7.4"^^xsd:decimal ;
+    po:hasFailureMode po:mode_KebocoranSeal ;
+    po:hasCause po:cause_DryRunning ;
+    po:hadSymptom po:symptom_GetaranTinggi ;
+    po:replacedComponent po:comp_MechanicalSeal ;
+    po:resolvedBy po:action_GantiSeal ;
+    po:derivedFrom po:src_RecE02 .
