@@ -43,13 +43,19 @@ PROMPT_TEMPLATE = """Anda adalah engineer keandalan migas. Baca gambar P&ID ini 
 Hanya kembalikan JSON valid sesuai isi gambar. Jangan mengarang tag yang tidak terlihat."""
 
 
-def render_to_png_b64(path: Path) -> str | None:
+def render_to_png_b64(path: Path, dpi: int = 120) -> str | None:
     if path.suffix.lower() == ".pdf":
         doc = pymupdf.open(path)
         if len(doc) == 0:
             doc.close()
             return None
-        pix = doc[0].get_pixmap(dpi=150)
+        page = doc[0]
+        scale = dpi / 72.0
+        # Cap max dimension around 2400px so huge A0/A1 P&IDs do not blow up VLM visual tokens
+        max_dim = max(page.rect.width, page.rect.height) * scale
+        if max_dim > 2400:
+            scale = 2400.0 / max(page.rect.width, page.rect.height)
+        pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale))
         b64 = base64.b64encode(pix.tobytes("png")).decode("ascii")
         doc.close()
         return b64
@@ -60,7 +66,10 @@ def render_to_png_b64(path: Path) -> str | None:
     return None
 
 
-def call_vlm(session: requests.Session, ollama_url: str, model: str, img_b64: str) -> PidExtraction | None:
+def call_vlm(
+    session: requests.Session, ollama_url: str, model: str, img_b64: str, timeout_s: int = 0
+) -> PidExtraction | None:
+    req_timeout = None if timeout_s <= 0 else timeout_s
     resp = session.post(
         f"{ollama_url}/api/generate",
         json={
@@ -71,7 +80,7 @@ def call_vlm(session: requests.Session, ollama_url: str, model: str, img_b64: st
             "stream": False,
             "options": {"temperature": 0.0},
         },
-        timeout=300,
+        timeout=req_timeout,
     )
     resp.raise_for_status()
     raw = resp.json().get("response", "{}")
@@ -86,6 +95,8 @@ def main() -> int:
     parser.add_argument("--ollama-url", default=None)
     parser.add_argument("--model", default="qwen2.5vl:7b")
     parser.add_argument("--limit", type=int, default=0, help="0 = process all P&ID files")
+    parser.add_argument("--dpi", type=int, default=120)
+    parser.add_argument("--timeout", type=int, default=0, help="Ollama timeout in seconds (0 = unlimited)")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
@@ -115,11 +126,18 @@ def main() -> int:
     quarantined = 0
 
     for idx, pdf_path in enumerate(targets, start=1):
-        img_b64 = render_to_png_b64(pdf_path)
+        img_b64 = render_to_png_b64(pdf_path, dpi=args.dpi)
         if not img_b64:
             continue
         print(f"[{idx}/{len(targets)}] Memproses {pdf_path.name} dengan {args.model}...")
-        parsed = call_vlm(session, ollama_url, args.model, img_b64)
+        try:
+            parsed = call_vlm(session, ollama_url, args.model, img_b64, timeout_s=args.timeout)
+        except Exception as exc:
+            quarantined += 1
+            with quarantine_jsonl.open("a", encoding="utf-8") as qf:
+                qf.write(json.dumps({"file": pdf_path.name, "reason": f"request_error: {exc}"}) + "\n")
+            print(f"  [SKIP] Error pada {pdf_path.name}: {exc}")
+            continue
         if parsed is None:
             quarantined += 1
             with quarantine_jsonl.open("a", encoding="utf-8") as qf:
