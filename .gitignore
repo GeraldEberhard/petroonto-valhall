@@ -26,6 +26,7 @@ infra_data/
 data/raw/tabular/timeseries.csv
 data/raw/pdf_text/*.pdf
 data/raw/pid_later/*.pdf
+!data/raw/pid_later/*PH-*.pdf
 data/raw/pid_later/*.svg
 data/processed/valhall_tabular_raw.ttl
 data/processed/unresolved_aliases.csv
